@@ -436,7 +436,7 @@ export default {
       return doneePage(url.origin, authToken);
     }
 
-    if (request.method === "GET") {
+    if (request.method === "GET" && !url.pathname.startsWith("/mcp/")) {
       if (!config) return setupForm(null);
       return PAGE("Garmin connector", `
         <h1>Garmin connector</h1>
@@ -454,7 +454,7 @@ export default {
     }
 
     const auth = request.headers.get("Authorization") || "";
-    if (auth !== `Bearer ${config.authToken}`) {
+    if (auth !== `Bearer ${config.authToken}` && url.pathname !== "/mcp/" + config.authToken) {
       return new Response("Unauthorized", { status: 401 });
     }
 
